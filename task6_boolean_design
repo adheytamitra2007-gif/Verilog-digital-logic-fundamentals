@@ -1,0 +1,12 @@
+`timescale 1ns/1ps
+
+module task6_boolean_design(
+    input  wire A,
+    input  wire B,
+    input  wire C,
+    output wire F
+);
+    // Assignment expression: F = ABC + CA
+    // '+' is OR; adjacency is AND.
+    assign F = (A & B & C) | (C & A);
+endmodule
