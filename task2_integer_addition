@@ -1,0 +1,17 @@
+`timescale 1ns/1ps
+
+module task2_integer_addition;
+    integer number1;
+    integer number2;
+    integer sum;
+
+    initial begin
+        number1 = 25;
+        number2 = 15;
+        sum = number1 + number2;
+
+        $display("TASK 2: INTEGER ADDITION");
+        $display("%0d + %0d = %0d", number1, number2, sum);
+        $finish;
+    end
+endmodule
