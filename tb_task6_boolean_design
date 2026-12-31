@@ -1,0 +1,41 @@
+`timescale 1ns/1ps
+
+module tb_task6_boolean_design;
+    reg A, B, C;
+    wire F;
+    reg expected;
+    integer i;
+    integer errors;
+
+    task6_boolean_design dut(.A(A), .B(B), .C(C), .F(F));
+
+    initial begin
+        $dumpfile("task6_waveform.vcd");
+        $dumpvars(0, tb_task6_boolean_design);
+
+        errors = 0;
+        $display("TASK 6: EXHAUSTIVE BOOLEAN EXPRESSION VERIFICATION");
+        $display("A B C | F | Expected | Status");
+        $display("--------------------------------");
+
+        for (i = 0; i < 8; i = i + 1) begin
+            {A, B, C} = i[2:0];
+            #10;
+            expected = A & C;
+
+            if (F !== expected) begin
+                $display("%b %b %b | %b |    %b     | FAIL", A, B, C, F, expected);
+                errors = errors + 1;
+            end else begin
+                $display("%b %b %b | %b |    %b     | PASS", A, B, C, F, expected);
+            end
+        end
+
+        if (errors == 0)
+            $display("RESULT: PASS - all 8 input combinations verified.");
+        else
+            $display("RESULT: FAIL - %0d mismatch(es) found.", errors);
+
+        $finish;
+    end
+endmodule
