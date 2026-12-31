@@ -1,0 +1,26 @@
+`timescale 1ns/1ps
+
+module task4_data_types_demo;
+    reg signal_value;
+    integer count_value;
+    time simulation_time;
+
+    // A Verilog task groups statements that can be called by name.
+    task display_data_types;
+        begin
+            $display("TASK 4: VERILOG TASK AND DATA TYPES");
+            $display("reg value     = %b", signal_value);
+            $display("integer value = %0d", count_value);
+            $display("time value    = %0t", simulation_time);
+        end
+    endtask
+
+    initial begin
+        signal_value = 1'b1;
+        count_value = 42;
+        #7;
+        simulation_time = $time;
+        display_data_types;
+        $finish;
+    end
+endmodule
