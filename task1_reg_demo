@@ -1,0 +1,16 @@
+`timescale 1ns/1ps
+
+module task1_reg_demo;
+    reg [3:0] first_value;
+    reg [3:0] second_value;
+
+    initial begin
+        first_value  = 4'd5;
+        second_value = 4'd10;
+
+        $display("TASK 1: REG VARIABLE DEMONSTRATION");
+        $display("First value  = %0d", first_value);
+        $display("Second value = %0d", second_value);
+        $finish;
+    end
+endmodule
