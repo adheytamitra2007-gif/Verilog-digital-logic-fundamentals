@@ -1,0 +1,23 @@
+`timescale 1ns/1ps
+
+module tb_task5_or_gate;
+    reg A, B;
+    wire Y;
+    integer i;
+
+    or_gate dut(.A(A), .B(B), .Y(Y));
+
+    initial begin
+        $display("TASK 5: OR GATE TESTBENCH");
+        $display("A B | Y");
+        $display("--------");
+
+        for (i = 0; i < 4; i = i + 1) begin
+            {A, B} = i[1:0];
+            #10;
+            $display("%b %b | %b", A, B, Y);
+        end
+
+        $finish;
+    end
+endmodule
