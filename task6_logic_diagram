@@ -1,0 +1,18 @@
+# Task 6 — Logic Diagram
+
+The expression is `F = (A AND B AND C) OR (C AND A)`.
+
+```text
+ A -----------+--------------------+
+              |                    |
+ B --------+  |                    |
+           AND                     AND ----+
+ C --------+  |                    |       |
+              +--------------------+       OR ---- F
+ C --------------------------------+       |
+ A ----------------------------------------+
+```
+
+The Boolean expression simplifies to `F = A AND C` by the absorption law.
+The RTL intentionally retains the original expression so that it matches the
+assignment, and the testbench checks the result against the simplified form.
