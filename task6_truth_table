@@ -1,0 +1,24 @@
+# Task 6 — Truth Table
+
+Expression from the assignment image (transcribed): `F = ABC + CA`.
+
+| A | B | C | ABC | CA | F = ABC + CA |
+|---|---|---|-----|----|--------------|
+| 0 | 0 | 0 |  0  | 0  |      0       |
+| 0 | 0 | 1 |  0  | 0  |      0       |
+| 0 | 1 | 0 |  0  | 0  |      0       |
+| 0 | 1 | 1 |  0  | 0  |      0       |
+| 1 | 0 | 0 |  0  | 0  |      0       |
+| 1 | 0 | 1 |  0  | 1  |      1       |
+| 1 | 1 | 0 |  0  | 0  |      0       |
+| 1 | 1 | 1 |  1  | 1  |      1       |
+
+## Simplification
+
+```text
+F = ABC + AC
+  = AC(B + 1)
+  = AC
+```
+
+Therefore, the output is 1 for input combinations `101` and `111`.
